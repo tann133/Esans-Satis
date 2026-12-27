@@ -1,0 +1,310 @@
+@import "tailwindcss";
+
+/* Koyu tema yalnızca data-theme ile açılır (bileşenlerde dark: kullanılmaz) */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ------------------------------------------------------------------ */
+/* Fontlar — typography.md §1                                          */
+/* ------------------------------------------------------------------ */
+@theme inline {
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+@theme {
+  /* ---------------------------------------------------------------- */
+  /* Renkler — colors.md §8                                            */
+  /* ---------------------------------------------------------------- */
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  /* Ham skalalar — bileşende kullanılmaz */
+  --color-brand-50: #f2f5fd;  --color-brand-100: #e6ecfa; --color-brand-200: #c9d5f3;
+  --color-brand-300: #97ace3; --color-brand-400: #6886d4; --color-brand-500: #3f62c4;
+  --color-brand-600: #2c4db0; --color-brand-700: #1d3e9e; --color-brand-800: #16307d;
+  --color-brand-900: #0f2260; --color-brand-950: #0a1640;
+
+  --color-gray-50: #f6f7f9;  --color-gray-100: #eceef1; --color-gray-200: #dde1e6;
+  --color-gray-300: #c5cbd3; --color-gray-400: #9aa2ad; --color-gray-500: #6e7682;
+  --color-gray-600: #4e5561; --color-gray-700: #363c46; --color-gray-800: #22262e;
+  --color-gray-900: #101828;
+
+  --color-ink-50: #e8ecf2;  --color-ink-200: #a9b2c1; --color-ink-400: #7f8a9c;
+  --color-ink-600: #344055; --color-ink-700: #232b3a; --color-ink-800: #1a2130;
+  --color-ink-850: #161d2c; --color-ink-900: #121826; --color-ink-950: #0c1018;
+
+  /* Anlamsal token'lar — açık tema değerleri */
+  --color-surface: var(--color-white);
+  --color-surface-subtle: var(--color-gray-50);
+  --color-surface-raised: var(--color-white);
+  --color-fg: var(--color-gray-900);
+  --color-fg-secondary: var(--color-gray-600);
+  --color-fg-muted: var(--color-gray-500);
+  --color-line: var(--color-gray-200);
+  --color-line-subtle: var(--color-gray-100);
+  --color-line-strong: var(--color-gray-300);
+
+  --color-primary: var(--color-brand-700);
+  --color-primary-hover: var(--color-brand-800);
+  --color-primary-active: var(--color-brand-900);
+  --color-on-primary: var(--color-white);
+  --color-primary-soft: var(--color-brand-50);
+  --color-focus: var(--color-brand-500);
+
+  --color-success: #2f6b4f;  --color-success-bg: #e8f1ec;
+  --color-warning: #8a5f17;  --color-warning-bg: #f6eedf;
+  --color-danger: #a33a3a;   --color-danger-bg: #f6e7e7;
+
+  --color-overlay: rgb(16 24 40 / 0.4);
+  --color-skeleton: var(--color-gray-100);
+  --color-placeholder: var(--color-gray-100);
+
+  /* Ters zemin — iki temada aynı */
+  --color-surface-inverse: var(--color-brand-900);
+  --color-fg-inverse: var(--color-white);
+  --color-fg-inverse-muted: var(--color-brand-200);
+  --color-line-inverse: var(--color-brand-600);
+
+  /* ---------------------------------------------------------------- */
+  /* Kalınlık — typography.md §2                                       */
+  /* ---------------------------------------------------------------- */
+  --font-weight-*: initial;
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+
+  /* ---------------------------------------------------------------- */
+  /* Ölçek — typography.md §3                                          */
+  /* ---------------------------------------------------------------- */
+  --text-*: initial;
+
+  --text-display: clamp(2.25rem, 1.5rem + 3vw, 3.5rem);
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.03em;
+  --text-display--font-weight: 300;
+
+  --text-h1: clamp(1.875rem, 1.5rem + 1.5vw, 2.5rem);
+  --text-h1--line-height: 1.1;
+  --text-h1--letter-spacing: -0.02em;
+  --text-h1--font-weight: 400;
+
+  --text-h2: clamp(1.5rem, 1.35rem + 0.6vw, 1.75rem);
+  --text-h2--line-height: 1.2;
+  --text-h2--letter-spacing: -0.015em;
+  --text-h2--font-weight: 400;
+
+  --text-h3: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+  --text-h3--line-height: 1.3;
+  --text-h3--letter-spacing: -0.01em;
+  --text-h3--font-weight: 500;
+
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.6;
+
+  --text-article: 1.125rem;
+  --text-article--line-height: 1.7;
+
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+
+  --text-button: 0.875rem;
+  --text-button--line-height: 1;
+  --text-button--letter-spacing: 0.01em;
+  --text-button--font-weight: 500;
+
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.4;
+  --text-label--letter-spacing: 0.06em;
+
+  --text-data: 0.9375rem;
+  --text-data--line-height: 1.5;
+
+  --text-price: clamp(1.375rem, 1.3rem + 0.3vw, 1.5rem);
+  --text-price--line-height: 1.2;
+}
+
+
+@theme {
+  /* Düzen — layout.md §11 */
+  --container-site: 80rem;
+  --container-media: 55rem;
+  --container-form: 30rem;
+
+  --radius-*: initial;
+  --radius-full: 9999px;
+
+  --shadow-*: initial;
+  --shadow-popover: 0 12px 32px rgb(16 24 40 / 0.08), 0 2px 6px rgb(16 24 40 / 0.04);
+
+  /* Hareket — motion.md §2 */
+  --ease-*: initial;
+  --ease-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-linear: linear;
+
+  /* Yalnızca dönen yükleniyor göstergesi (motion.md §3, §4: 0,8 sn tur) */
+  --animate-spinner: spin 0.8s linear infinite;
+}
+
+:root {
+  --topbar-h: 36px;
+  --header-h: 60px;
+  --sticky-top: calc(var(--header-h) + 24px);
+}
+
+@media (width >= 64rem) {
+  :root { --header-h: 72px; }
+}
+
+@utility site-container {
+  width: 100%;
+  max-width: var(--container-site);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) { padding-inline: 2rem; }
+}
+
+@utility section-y {
+  padding-block: 4rem;
+  @media (width >= 64rem) { padding-block: 6rem; }
+}
+
+@layer base {
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+}
+
+/* Hazır yardımcılar — typography.md §3, §5 */
+@utility data {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  letter-spacing: var(--text-label--letter-spacing);
+  color: var(--color-fg-secondary);
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  /* Koyu temanın içindeki açık kapsayıcılar (ör. ürün görseli) için açık değerler tekrar tanımlanır */
+  [data-theme="light"] {
+    color-scheme: light;
+
+    --color-surface: var(--color-white);
+    --color-surface-subtle: var(--color-gray-50);
+    --color-surface-raised: var(--color-white);
+    --color-fg: var(--color-gray-900);
+    --color-fg-secondary: var(--color-gray-600);
+    --color-fg-muted: var(--color-gray-500);
+    --color-line: var(--color-gray-200);
+    --color-line-subtle: var(--color-gray-100);
+    --color-line-strong: var(--color-gray-300);
+
+    --color-primary: var(--color-brand-700);
+    --color-primary-hover: var(--color-brand-800);
+    --color-primary-active: var(--color-brand-900);
+    --color-on-primary: var(--color-white);
+    --color-primary-soft: var(--color-brand-50);
+    --color-focus: var(--color-brand-500);
+
+    --color-success: #2f6b4f;  --color-success-bg: #e8f1ec;
+    --color-warning: #8a5f17;  --color-warning-bg: #f6eedf;
+    --color-danger: #a33a3a;   --color-danger-bg: #f6e7e7;
+
+    --color-overlay: rgb(16 24 40 / 0.4);
+    --color-skeleton: var(--color-gray-100);
+    --color-placeholder: var(--color-gray-100);
+  }
+
+  /* Koyu tema: yalnızca değerler değişir, token adları aynı kalır */
+  [data-theme="dark"] {
+    color-scheme: dark;
+
+    --color-surface: var(--color-ink-950);
+    --color-surface-subtle: var(--color-ink-900);
+    --color-surface-raised: var(--color-ink-850);
+    --color-fg: var(--color-ink-50);
+    --color-fg-secondary: var(--color-ink-200);
+    --color-fg-muted: var(--color-ink-400);
+    --color-line: var(--color-ink-700);
+    --color-line-subtle: var(--color-ink-800);
+    --color-line-strong: var(--color-ink-600);
+
+    --color-primary: var(--color-brand-300);
+    --color-primary-hover: var(--color-brand-200);
+    --color-primary-active: var(--color-brand-400);
+    --color-on-primary: var(--color-brand-950);
+    --color-primary-soft: #141f3d;
+    --color-focus: var(--color-brand-400);
+
+    --color-success: #7dc4a0;  --color-success-bg: #12261d;
+    --color-warning: #e0b36a;  --color-warning-bg: #2a2111;
+    --color-danger: #f08a8a;   --color-danger-bg: #2d1517;
+
+    --color-overlay: rgb(0 0 0 / 0.6);
+    --color-skeleton: var(--color-ink-800);
+    --color-placeholder: var(--color-ink-800);
+    /* inverse token'lar iki temada aynıdır */
+  }
+
+  html {
+    background: var(--color-surface);
+    color: var(--color-fg);
+    /* Sayfanın sonunda aşağı çekince yaylanıp footer'ın altındaki zeminin görünmesini engeller */
+    overscroll-behavior-y: none;
+  }
+
+  ::selection {
+    background: var(--color-brand-100);
+    color: var(--color-brand-900);
+  }
+  [data-theme="dark"] ::selection {
+    background: var(--color-brand-800);
+    color: var(--color-white);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  /* Başlıkların varsayılan stili — typography.md §4, §10 */
+  h1 {
+    font-size: var(--text-h1);
+    line-height: var(--text-h1--line-height);
+    letter-spacing: var(--text-h1--letter-spacing);
+    font-weight: var(--text-h1--font-weight);
+  }
+  h2 {
+    font-size: var(--text-h2);
+    line-height: var(--text-h2--line-height);
+    letter-spacing: var(--text-h2--letter-spacing);
+    font-weight: var(--text-h2--font-weight);
+  }
+  h3 {
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+    letter-spacing: var(--text-h3--letter-spacing);
+    font-weight: var(--text-h3--font-weight);
+  }
+
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  em, i { font-style: normal; }
+}
